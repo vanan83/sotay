@@ -193,7 +193,7 @@ textarea.f{min-height:260px;resize:vertical;line-height:1.55}
 <script>
 'use strict';
 const APP_VERSION = '2026.12.04.2';
-const SERVER_URL = '';   // link /exec của Apps Script (17. SoTay/Code.gs)
+const SERVER_URL = 'https://script.google.com/macros/s/AKfycbzyyE4aOxkx4oxXcOigsBCWFdy7DUBqPIlfESuviTQ5BEtmXchi0ewc438xe6GGZfHI/exec';   // link /exec của Apps Script (17. SoTay/Code.gs)
 const $ = id => document.getElementById(id);
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
 const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('Máy hết chỗ lưu, hãy đồng bộ'); } };
