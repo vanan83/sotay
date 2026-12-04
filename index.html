@@ -34,6 +34,8 @@ main{padding:12px 14px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
 .chips button{flex:none;border:1px solid var(--bd);background:var(--card);border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
 .chips button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+.gsel{display:none;width:100%;margin:0 0 8px;border:1.5px solid var(--bd);background:var(--card);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:650;color:var(--tx)}
+@media(max-width:640px){.chips{display:none}.gsel{display:block}}
 .bar{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:2px 0 10px;color:var(--mu);font-size:14px}
 .bar select{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:5px 8px;font-size:14px}
 .list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}@media(max-width:760px){.list{grid-template-columns:1fr}}
@@ -106,6 +108,7 @@ textarea.f{min-height:260px;resize:vertical;line-height:1.55}
 
   <section id="home" hidden>
     <div class="chips" id="chips" role="toolbar" aria-label="Lọc theo nhóm"></div>
+    <select class="gsel" id="grpSel" aria-label="Chọn nhóm"></select>
     <div class="bar"><span id="count"></span>
       <select id="sort" aria-label="Sắp xếp"><option value="new">Mới thêm trước</option><option value="so">Số thứ tự 1 → …</option><option value="az">Tên A → Z</option><option value="edit">Mới sửa trước</option></select></div>
     <div class="list" id="list"></div>
@@ -194,7 +197,7 @@ textarea.f{min-height:260px;resize:vertical;line-height:1.55}
 
 <script>
 'use strict';
-const APP_VERSION = '2026.12.04.4';
+const APP_VERSION = '2026.12.04.5';
 const SERVER_URL = 'https://script.google.com/macros/s/AKfycbzyyE4aOxkx4oxXcOigsBCWFdy7DUBqPIlfESuviTQ5BEtmXchi0ewc438xe6GGZfHI/exec';   // link /exec của Apps Script (17. SoTay/Code.gs)
 const $ = id => document.getElementById(id);
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
@@ -278,7 +281,9 @@ function renderChips(all) {
   if (cfg.grp && cfg.grp !== '-' && !m.has(cfg.grp)) cfg.grp = '';
   const list = [['', 'Tất cả', all.length], ...gs.map(g => [g, gInfo(g).i + ' ' + g, m.get(g)])];
   if (gs.length && m.get('')) list.push(['-', 'Chưa xếp nhóm', m.get('')]);
-  $('chips').hidden = !gs.length;
+  $('chips').hidden = $('grpSel').hidden = !gs.length;
+  $('grpSel').replaceChildren(...list.map(([k, name, n]) => { const o = el('option', '', (k ? name : '📚 ' + name) + ' (' + n + ')'); o.value = k; return o; }));
+  $('grpSel').value = cfg.grp || '';
   $('chips').replaceChildren(...list.map(([k, name, n]) => { const b = el('button', '', name + ' · ' + n); b.type = 'button'; b.setAttribute('aria-pressed', (cfg.grp || '') === k); b.onclick = () => { cfg.grp = k; saveCfg(); renderList(); }; return b; }));
   $('groups').replaceChildren(...[...new Set([...gs, ...GOI_Y])].map(g => { const o = el('option'); o.value = g; return o; }));
 }
@@ -311,6 +316,7 @@ function renderList() {
 }
 $('q').oninput = () => { $('qx').hidden = !$('q').value; renderList(); };
 $('qx').onclick = () => { $('q').value = ''; $('qx').hidden = true; renderList(); $('q').focus(); };
+$('grpSel').onchange = () => { cfg.grp = $('grpSel').value; saveCfg(); renderList(); };
 $('sort').onchange = () => { cfg.sort = $('sort').value; saveCfg(); renderList(); };
 document.addEventListener('keydown', e => { if (e.key === '/' && linked() && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); } });
 
