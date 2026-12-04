@@ -38,7 +38,9 @@ main{padding:12px 14px}
 .bar select{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:5px 8px;font-size:14px}
 .list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}@media(max-width:760px){.list{grid-template-columns:1fr}}
 .card{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px -14px rgba(14,60,80,.5);border-left:5px solid var(--c,var(--ac2))}
-.card:hover{border-color:var(--ac2)}
+.card{background:color-mix(in srgb,var(--c,var(--ac2)) 8%,var(--card));border-color:color-mix(in srgb,var(--c,var(--ac2)) 22%,var(--bd));border-left-color:var(--c,var(--ac2))}
+.card:hover{border-color:var(--c,var(--ac2));background:color-mix(in srgb,var(--c,var(--ac2)) 11%,var(--card))}
+.card .g{background:color-mix(in srgb,var(--c) 16%,var(--card))}
 .no{flex:none;display:grid;place-items:center;min-width:38px;height:38px;padding:0 6px;border-radius:12px;background:var(--amS);color:var(--amT);font-weight:800;font-size:15px}
 .cb{flex:1;min-width:0}.ct{display:block;font-weight:750;font-size:17px;line-height:1.3}
 .cm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mu);font-size:14px;margin-top:4px}
@@ -192,7 +194,7 @@ textarea.f{min-height:260px;resize:vertical;line-height:1.55}
 
 <script>
 'use strict';
-const APP_VERSION = '2026.12.04.2';
+const APP_VERSION = '2026.12.04.3';
 const SERVER_URL = 'https://script.google.com/macros/s/AKfycbzyyE4aOxkx4oxXcOigsBCWFdy7DUBqPIlfESuviTQ5BEtmXchi0ewc438xe6GGZfHI/exec';   // link /exec của Apps Script (17. SoTay/Code.gs)
 const $ = id => document.getElementById(id);
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };

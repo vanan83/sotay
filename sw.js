@@ -1,5 +1,5 @@
 // Sổ tay gia đình — mạng trước, mất mạng thì dùng bản lưu.
-const CACHE = 'sotay-v2026.12.04.2';
+const CACHE = 'sotay-v2026.12.04.3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
