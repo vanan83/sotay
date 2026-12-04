@@ -82,7 +82,7 @@ textarea.f{min-height:260px;resize:vertical;line-height:1.55}
 .who{background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:6px}.who small{display:block;color:var(--mu)}
 .ubox{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}.ubox>b{display:block;margin-bottom:8px;color:var(--ac2)}
 .ck{display:flex;align-items:center;gap:8px;font-weight:600}.ck input{width:20px;height:20px}
-.ur{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}.ur>div{flex:1;min-width:0}.ur small{display:block;color:var(--mu)}.ur .b{padding:7px 10px;font-size:13.5px}.ur.off{opacity:.55}
+.ur{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}.ur>div{flex:1 1 200px;min-width:0}.ur small{display:block;color:var(--mu)}.ur .b{padding:7px 10px;font-size:13.5px}.ur.off{opacity:.55}
 .tr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.tr div{flex:1;min-width:0}.tr small{display:block;color:var(--mu)}
 </style>
 </head>
@@ -194,7 +194,7 @@ textarea.f{min-height:260px;resize:vertical;line-height:1.55}
 
 <script>
 'use strict';
-const APP_VERSION = '2026.12.04.3';
+const APP_VERSION = '2026.12.04.4';
 const SERVER_URL = 'https://script.google.com/macros/s/AKfycbzyyE4aOxkx4oxXcOigsBCWFdy7DUBqPIlfESuviTQ5BEtmXchi0ewc438xe6GGZfHI/exec';   // link /exec của Apps Script (17. SoTay/Code.gs)
 const $ = id => document.getElementById(id);
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
@@ -570,6 +570,7 @@ $('pForm').onsubmit = async e => {
 
 /* ---------- tài khoản gia đình (Quản trị) ---------- */
 let users = [], uEdit = null;
+const invite = u => ['📒 Sổ tay gia đình', 'Link: ' + location.origin + location.pathname, 'Tên đăng nhập: ' + u.username, 'Mật khẩu: ' + (u.password || u.username) + ' (nếu chưa đổi)', 'Vào rồi tự đổi mật khẩu ở ☰ Cài đặt › Đổi mật khẩu.'].join('\n');
 function uErr(s) { $('uErr').textContent = s; $('uErr').hidden = !s; }
 function uReset() {
   uEdit = null; $('uForm').reset(); uErr(''); $('uName').readOnly = false; $('uPwL').hidden = false; $('uActL').hidden = true;
@@ -586,6 +587,7 @@ function uDraw(ls) {
     add('✏️', () => { uEdit = u; $('uName').value = u.username; $('uName').readOnly = true; $('uDisp').value = u.name; $('uRole').value = u.role; $('uAct').checked = u.active;
       $('uPwL').hidden = true; $('uActL').hidden = !!u.me; $('uHead').textContent = '✏️ Sửa: ' + u.username; $('uBtn').textContent = '💾 Lưu'; $('uCancel').hidden = false; uErr(''); $('uDisp').focus(); });
     if (!u.me) {
+      add('📋 Sao chép', () => copy(invite(u)));
       add('🔑', b => { if (confirm('Đặt lại mật khẩu của ' + u.name + ' về "' + u.username + '"?')) call('resetPassword', [u.username], b).then(ls => { uDraw(ls); toast('Mật khẩu mới của ' + u.name + ': ' + u.username); }, er => uErr(er.message)); });
       add('🗑', b => { if (confirm('Xoá tài khoản ' + u.name + ' (' + u.username + ')?\nCác mục người này đã viết vẫn giữ nguyên.')) call('deleteUser', [u.username], b).then(ls => { uDraw(ls); toast('Đã xoá tài khoản'); }, er => uErr(er.message)); }, 'r');
     }
@@ -602,7 +604,7 @@ $('uForm').onsubmit = async e => {
   const x = { username: $('uName').value.trim().toLowerCase(), name: $('uDisp').value.trim(), role: $('uRole').value, active: uEdit ? $('uAct').checked : true, password: $('uPw').value.trim(), isNew: !uEdit };
   try {
     uDraw(await call('saveUser', [x], $('uBtn')));
-    toast(uEdit ? 'Đã lưu' : 'Đã tạo tài khoản ' + x.username + ', mật khẩu: ' + (x.password || x.username)); uReset();
+    if (uEdit) toast('Đã lưu'); else toast('Đã tạo tài khoản ' + x.username, '📋 Sao chép', () => copy(invite(x))); uReset();
   } catch (err) { uErr(err.message); }
 };
 
