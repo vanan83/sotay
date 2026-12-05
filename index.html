@@ -86,6 +86,8 @@ textarea.f{min-height:260px;resize:vertical;line-height:1.55}
 .ck{display:flex;align-items:center;gap:8px;font-weight:600}.ck input{width:20px;height:20px}
 .ur{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}.ur>div{flex:1 1 200px;min-width:0}.ur small{display:block;color:var(--mu)}.ur .b{padding:7px 10px;font-size:13.5px}.ur.off{opacity:.55}
 .tr{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.tr div{flex:1;min-width:0}.tr small{display:block;color:var(--mu)}
+/* iPhone: chữ ô nhập < 16px thì Safari tự phóng to khi bấm vào ô (chỉ áp cho iOS) */
+@supports (-webkit-touch-callout:none){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -197,7 +199,7 @@ textarea.f{min-height:260px;resize:vertical;line-height:1.55}
 
 <script>
 'use strict';
-const APP_VERSION = '2026.12.04.5';
+const APP_VERSION = '2026.12.05.1';
 const SERVER_URL = 'https://script.google.com/macros/s/AKfycbzyyE4aOxkx4oxXcOigsBCWFdy7DUBqPIlfESuviTQ5BEtmXchi0ewc438xe6GGZfHI/exec';   // link /exec của Apps Script (17. SoTay/Code.gs)
 const $ = id => document.getElementById(id);
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
